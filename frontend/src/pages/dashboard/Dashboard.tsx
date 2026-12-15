@@ -1,4 +1,5 @@
-﻿import Forecasting from '../../features/forecasting/Forecasting'
+﻿import QueueManagement from '../../features/queue/QueueManagement'
+import Forecasting from '../../features/forecasting/Forecasting'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -123,7 +124,7 @@ export default function Dashboard() {
         return <Forecasting />
 
       case 'Queue Monitoring':
-        return <QueueChart />
+        return <QueueManagement />
 
       case 'Branch Intelligence':
         return <BranchPerformance />
@@ -193,4 +194,5 @@ export default function Dashboard() {
     </div>
   )
 }
+
 
