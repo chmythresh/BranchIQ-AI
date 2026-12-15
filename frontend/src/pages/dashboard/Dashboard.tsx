@@ -1,4 +1,5 @@
-﻿import WorkforceOptimizer from '../../features/workforce/WorkforceOptimizer'
+﻿import CustomerExperience from '../../features/customer-experience/CustomerExperience'
+import WorkforceOptimizer from '../../features/workforce/WorkforceOptimizer'
 import BranchIntelligence from '../../features/branches/BranchIntelligence'
 import QueueManagement from '../../features/queue/QueueManagement'
 import Forecasting from '../../features/forecasting/Forecasting'
@@ -143,6 +144,9 @@ export default function Dashboard() {
           </Suspense>
         )
 
+      case 'Customer Experience':
+        return <CustomerExperience />
+
       case 'Reports & Analytics':
         return (
           <>
@@ -208,6 +212,7 @@ export default function Dashboard() {
     </div>
   )
 }
+
 
 
 
