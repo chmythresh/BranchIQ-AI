@@ -2,7 +2,7 @@
 import BranchIntelligence from '../../features/branches/BranchIntelligence'
 import QueueManagement from '../../features/queue/QueueManagement'
 import Forecasting from '../../features/forecasting/Forecasting'
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Users, Clock3, Building2, Heart,
@@ -19,6 +19,8 @@ import BranchPerformance from '../../components/dashboard/BranchPerformance'
 import AIInsights from '../../components/dashboard/AIInsights'
 import { branches } from '../../data/dashboardData'
 import './Dashboard.css'
+
+const DigitalTwin = lazy(() => import('../../features/simulation/DigitalTwin'))
 
 const metrics = [
   {
@@ -134,6 +136,13 @@ export default function Dashboard() {
       case 'Workforce Optimizer':
         return <WorkforceOptimizer />
 
+      case 'Digital Twin':
+        return (
+          <Suspense fallback={<div className='bi-card'>Loading 3D environment...</div>}>
+            <DigitalTwin />
+          </Suspense>
+        )
+
       case 'Reports & Analytics':
         return (
           <>
@@ -199,6 +208,7 @@ export default function Dashboard() {
     </div>
   )
 }
+
 
 
 
