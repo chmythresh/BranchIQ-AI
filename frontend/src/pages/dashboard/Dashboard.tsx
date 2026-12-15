@@ -1,4 +1,7 @@
-﻿import AICopilot from '../../features/copilot/AICopilot'
+﻿import Settings from '../../features/settings/Settings'
+import { useSettings } from '../../features/settings/settingsStore'
+import type { CSSProperties } from 'react'
+import AICopilot from '../../features/copilot/AICopilot'
 import CustomerExperience from '../../features/customer-experience/CustomerExperience'
 import WorkforceOptimizer from '../../features/workforce/WorkforceOptimizer'
 import BranchIntelligence from '../../features/branches/BranchIntelligence'
@@ -58,6 +61,7 @@ const metrics = [
 ]
 
 export default function Dashboard() {
+  const preferences = useSettings(s => s.preferences)
   const [active, setActive] = useState('Overview')
   const [collapsed, setCollapsed] = useState(false)
 
@@ -161,6 +165,9 @@ export default function Dashboard() {
         )
 
 
+      case 'Settings':
+        return <Settings />
+
       default:
         return (
           <section className="bi-card bi-module-placeholder">
@@ -176,7 +183,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className={`bi-app ${collapsed ? 'sidebar-small' : ''}`}>
+    <div className={`bi-app ${collapsed ? 'sidebar-small' : ''} ${preferences.compactMode ? 'bi-compact' : ''}`} style={{ '--bi-user-accent': preferences.accent } as CSSProperties}>
       <Sidebar
         active={active}
         onSelect={setActive}
@@ -195,7 +202,7 @@ export default function Dashboard() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: preferences.animations ? 0.25 : 0 }}
             >
               {renderContent()}
             </motion.div>
@@ -215,6 +222,7 @@ export default function Dashboard() {
     </div>
   )
 }
+
 
 
 

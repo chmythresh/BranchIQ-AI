@@ -1,4 +1,5 @@
-﻿import { useMemo, useRef, useState } from 'react'
+﻿import { useSettings } from '../settings/settingsStore'
+import { useMemo, useRef, useState } from 'react'
 
 import {
   FileBarChart, Users, Clock3, Activity,
@@ -34,7 +35,7 @@ const reportTypes: ReportType[] = [
 export default function ReportsAnalytics() {
 
   const [branch, setBranch] = useState('all')
-  const [days, setDays] = useState(14)
+  const [days, setDays] = useState(() => useSettings.getState().preferences.forecastHorizon)
 
   const [type, setType] = useState<ReportType>(
     'Executive Summary'
@@ -430,10 +431,12 @@ export default function ReportsAnalytics() {
       <div className="rp-disclaimer">
         Data source: synthetic branch snapshots and initial feedback records.
         Forecasts are simulated, not trained ML predictions.
-        Staffing assumes 70 customers per counter staff per day
-        and 85% target utilization.
+        Staffing uses the saved productivity and utilization preferences
+        from workspace settings.
       </div>
 
     </div>
   )
 }
+
+

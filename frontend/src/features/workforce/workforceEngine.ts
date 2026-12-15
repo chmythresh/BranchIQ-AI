@@ -1,4 +1,6 @@
-﻿export const workforceBranches = [
+﻿import { useSettings } from '../settings/settingsStore'
+
+export const workforceBranches = [
   { id: 'VJA-001', name: 'Vijayawada Central', demand: 465, staff: 6 },
   { id: 'HYD-001', name: 'Hyderabad Main', demand: 620, staff: 8 },
   { id: 'GNT-001', name: 'Guntur City', demand: 280, staff: 5 },
@@ -7,8 +9,9 @@
 ]
 
 export function optimizeWorkforce(demand: number, staff: number) {
-  const productivity = 70
-  const target = 0.85
+  const preferences = useSettings.getState().preferences
+  const productivity = preferences.productivity
+  const target = preferences.targetUtilization / 100
   const capacity = staff * productivity
   const required = Math.ceil(demand / (productivity * target))
 
@@ -42,3 +45,4 @@ export function createSchedule(staff: number) {
     status: 'Assigned'
   }))
 }
+

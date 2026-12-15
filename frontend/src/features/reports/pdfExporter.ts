@@ -110,7 +110,7 @@ export async function exportPDF(
   doc.setFontSize(9)
 
   doc.text(
-    'Model assumptions: 70 customers per staff per day; 85% target utilization.',
+    'Staffing assumptions: configured workspace productivity and utilization.',
     14, y + 5
   )
 
@@ -167,3 +167,4 @@ export async function exportPDF(
 
   doc.save(`BranchIQ-${type.replace(/\s+/g, '-')}.pdf`)
 }
+

@@ -1,4 +1,5 @@
-﻿import {
+﻿import { useSettings } from '../../features/settings/settingsStore'
+import {
   Landmark, LayoutDashboard, TrendingUp,
   Clock3, Building2, Users, Layers3,
   HeartHandshake, Bot, FileBarChart,
@@ -32,6 +33,8 @@ export default function Sidebar({
   active, onSelect, collapsed, onToggle
 }: Props) {
   const { user, logout } = useAuth()
+  const preferences = useSettings(s => s.preferences)
+  const displayName = user?.role === 'manager' ? preferences.displayName : user?.name
   const navigate = useNavigate()
 
   return (
@@ -66,11 +69,11 @@ export default function Sidebar({
       <div className="bi-sidebar-bottom">
         <div className="bi-profile">
           <div className="bi-avatar">
-            {user?.name.split(' ').map(n => n[0]).join('')}
+            {displayName?.trim().split(/\s+/).slice(0, 2).map(n => n[0]).join('')}
           </div>
           {!collapsed && (
             <div>
-              <strong>{user?.name}</strong>
+              <strong>{displayName}</strong>
               <small>Demo workspace</small>
             </div>
           )}
@@ -87,3 +90,4 @@ export default function Sidebar({
     </aside>
   )
 }
+
