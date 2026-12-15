@@ -1,0 +1,191 @@
+﻿.wf-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wf-branch-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.wf-branch-select p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.wf-branch-select select {
+  flex: 1;
+  min-width: 200px;
+  padding: 13px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #080c16;
+  color: #e2e8f0;
+}
+
+.wf-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.wf-slider-group {
+  margin: 25px 0;
+}
+
+.wf-slider-group label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.wf-slider-group strong {
+  color: #2dd4bf;
+  font-size: 22px;
+}
+
+.wf-slider-group input {
+  width: 100%;
+  margin: 18px 0 10px;
+  accent-color: #2dd4bf;
+  cursor: pointer;
+}
+
+.wf-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.wf-utilization {
+  padding: 18px;
+  background: #0d1421;
+  border: 1px solid #263244;
+  border-radius: 12px;
+}
+
+.wf-utilization > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.wf-progress {
+  height: 8px;
+  background: #263244;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.wf-progress div {
+  height: 100%;
+  border-radius: 10px;
+  transition: width .3s ease;
+}
+
+.wf-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.wf-reset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  background: #101827;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.wf-reset:hover {
+  border-color: #2dd4bf;
+}
+
+.wf-success {
+  padding: 14px;
+  margin-top: 15px;
+  border: 1px solid #2dd4bf40;
+  border-radius: 10px;
+  background: #2dd4bf10;
+  color: #5eead4;
+  font-size: 12px;
+}
+
+.wf-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wf-comparison-card {
+  padding: 22px;
+  border: 1px solid #263244;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #101827, #102323);
+  transition: .25s;
+}
+
+.wf-comparison-card:hover {
+  transform: translateY(-4px);
+  border-color: #2dd4bf50;
+}
+
+.wf-comparison-card small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.wf-comparison-card > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0 12px;
+  font-size: 25px;
+}
+
+.wf-comparison-card strong {
+  color: #2dd4bf;
+}
+
+.wf-arrow {
+  color: #64748b;
+}
+
+.wf-comparison-card p {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.wf-assigned {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #2dd4bf15;
+  color: #2dd4bf;
+  font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+  .wf-two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 750px) {
+  .wf-comparison-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

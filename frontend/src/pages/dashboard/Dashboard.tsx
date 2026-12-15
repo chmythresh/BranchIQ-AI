@@ -1,4 +1,5 @@
-﻿import BranchIntelligence from '../../features/branches/BranchIntelligence'
+﻿import WorkforceOptimizer from '../../features/workforce/WorkforceOptimizer'
+import BranchIntelligence from '../../features/branches/BranchIntelligence'
 import QueueManagement from '../../features/queue/QueueManagement'
 import Forecasting from '../../features/forecasting/Forecasting'
 import { useState } from 'react'
@@ -130,6 +131,9 @@ export default function Dashboard() {
       case 'Branch Intelligence':
         return <BranchIntelligence />
 
+      case 'Workforce Optimizer':
+        return <WorkforceOptimizer />
+
       case 'Reports & Analytics':
         return (
           <>
@@ -195,6 +199,7 @@ export default function Dashboard() {
     </div>
   )
 }
+
 
 
 
