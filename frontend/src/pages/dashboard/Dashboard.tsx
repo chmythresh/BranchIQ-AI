@@ -1,45 +1,194 @@
+﻿import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  Users, Clock3, Building2, Heart,
+  Sparkles, ArrowDownToLine, Activity
+} from 'lucide-react'
 
-import { useNavigate } from 'react-router-dom'
-import { Landmark, LogOut } from 'lucide-react'
-import { useAuth } from '../../context/AuthContext'
+import Sidebar from '../../components/layout/Sidebar'
+import Topbar from '../../components/layout/Topbar'
+import KPICard from '../../components/dashboard/KPICard'
+import DemandChart from '../../components/charts/DemandChart'
+import ServiceChart from '../../components/charts/ServiceChart'
+import QueueChart from '../../components/charts/QueueChart'
+import BranchPerformance from '../../components/dashboard/BranchPerformance'
+import AIInsights from '../../components/dashboard/AIInsights'
+import { branches } from '../../data/dashboardData'
+import './Dashboard.css'
+
+const metrics = [
+  {
+    title: 'Total Customer Visits',
+    value: '12,845',
+    change: '+12.8% vs last week',
+    color: '#2dd4bf',
+    icon: Users
+  },
+  {
+    title: 'Average Waiting Time',
+    value: '15.4 min',
+    change: '18.4% reduction',
+    color: '#60a5fa',
+    icon: Clock3
+  },
+  {
+    title: 'Monitored Branches',
+    value: '5',
+    change: '25 branches planned',
+    color: '#a78bfa',
+    icon: Building2
+  },
+  {
+    title: 'Customer Satisfaction',
+    value: '94.6%',
+    change: '+4.2% improvement',
+    color: '#fbbf24',
+    icon: Heart
+  }
+]
 
 export default function Dashboard() {
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
+  const [active, setActive] = useState('Overview')
+  const [collapsed, setCollapsed] = useState(false)
+
+  function exportReport() {
+    const rows = [
+      'Branch,Visits,Average Wait,Capacity,Status',
+      ...branches.map(b =>
+        `${b.name},${b.visits},${b.wait},${b.load}%,${b.status}`
+      )
+    ]
+
+    const blob = new Blob([rows.join('\n')], {
+      type: 'text/csv;charset=utf-8;'
+    })
+
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'BranchIQ-Demo-Report.csv'
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
+  function renderContent() {
+    switch (active) {
+      case 'Overview':
+        return (
+          <>
+            <div className="bi-hero">
+              <div>
+                <div className="bi-eyebrow">
+                  <Sparkles size={15} />
+                  BANKING INTELLIGENCE
+                </div>
+                <h1>Executive Overview</h1>
+                <p>
+                  Monitor, predict and optimize your banking operations.
+                </p>
+              </div>
+
+              <button className="bi-export" onClick={exportReport}>
+                <ArrowDownToLine size={18} />
+                Export Report
+              </button>
+            </div>
+
+            <div className="bi-kpi-grid">
+              {metrics.map((metric, index) => (
+                <KPICard
+                  key={metric.title}
+                  {...metric}
+                  index={index}
+                />
+              ))}
+            </div>
+
+            <div className="bi-chart-grid">
+              <DemandChart />
+              <ServiceChart />
+            </div>
+
+            <div className="bi-chart-grid">
+              <BranchPerformance />
+              <AIInsights />
+            </div>
+
+            <QueueChart />
+          </>
+        )
+
+      case 'Demand Forecasting':
+        return <DemandChart />
+
+      case 'Queue Monitoring':
+        return <QueueChart />
+
+      case 'Branch Intelligence':
+        return <BranchPerformance />
+
+      case 'Reports & Analytics':
+        return (
+          <>
+            <button className="bi-export" onClick={exportReport}>
+              <ArrowDownToLine size={18} />
+              Download CSV Report
+            </button>
+            <BranchPerformance />
+          </>
+        )
+
+      default:
+        return (
+          <section className="bi-card bi-module-placeholder">
+            <Sparkles size={42} />
+            <h2>{active}</h2>
+            <p>
+              This intelligence module will be implemented
+              in the upcoming development phase.
+            </p>
+          </section>
+        )
+    }
+  }
 
   return (
-    <main className="min-h-screen bg-[#080c16] text-white p-10">
-      <header className="flex justify-between items-center">
-        <div className="flex items-center gap-3 text-teal-400">
-          <Landmark size={30} />
-          <span className="text-2xl font-bold">BranchIQ AI</span>
+    <div className={`bi-app ${collapsed ? 'sidebar-small' : ''}`}>
+      <Sidebar
+        active={active}
+        onSelect={setActive}
+        collapsed={collapsed}
+        onToggle={() => setCollapsed(!collapsed)}
+      />
+
+      <main className="bi-main">
+        <Topbar />
+
+        <div className="bi-content">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              className="bi-page"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
+            >
+              {renderContent()}
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="bi-footer">
+            <span>
+              BranchIQ AI - Intelligent Banking Platform
+            </span>
+            <span>
+              <Activity size={14} />
+              Synthetic demonstration data
+            </span>
+          </div>
         </div>
-
-        <button
-          className="flex gap-2 items-center border border-slate-700 rounded-xl px-4 py-3"
-          onClick={() => {
-            logout()
-            navigate('/login')
-          }}
-        >
-          <LogOut size={18} /> Logout
-        </button>
-      </header>
-
-      <section className="mt-16">
-        <p className="text-teal-400 uppercase tracking-widest text-xs">
-          {user?.role} workspace
-        </p>
-
-        <h1 className="text-4xl font-bold mt-4">
-          Welcome, {user?.name}
-        </h1>
-
-        <p className="text-slate-400 mt-4">
-          Demo authentication successful.
-          Your intelligent banking workspace is being developed.
-        </p>
-      </section>
-    </main>
+      </main>
+    </div>
   )
 }
