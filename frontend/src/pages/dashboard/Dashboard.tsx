@@ -22,6 +22,8 @@ import AIInsights from '../../components/dashboard/AIInsights'
 import { branches } from '../../data/dashboardData'
 import './Dashboard.css'
 
+const ReportsAnalytics = lazy(() => import('../../features/reports/ReportsAnalytics'))
+
 const DigitalTwin = lazy(() => import('../../features/simulation/DigitalTwin'))
 
 const metrics = [
@@ -153,14 +155,11 @@ export default function Dashboard() {
 
       case 'Reports & Analytics':
         return (
-          <>
-            <button className="bi-export" onClick={exportReport}>
-              <ArrowDownToLine size={18} />
-              Download CSV Report
-            </button>
-            <BranchPerformance />
-          </>
+          <Suspense fallback={<div className="bi-card">Loading reports...</div>}>
+            <ReportsAnalytics />
+          </Suspense>
         )
+
 
       default:
         return (
@@ -216,6 +215,7 @@ export default function Dashboard() {
     </div>
   )
 }
+
 
 
 
