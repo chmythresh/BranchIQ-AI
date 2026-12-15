@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+﻿import Forecasting from '../../features/forecasting/Forecasting'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Users, Clock3, Building2, Heart,
@@ -119,7 +120,7 @@ export default function Dashboard() {
         )
 
       case 'Demand Forecasting':
-        return <DemandChart />
+        return <Forecasting />
 
       case 'Queue Monitoring':
         return <QueueChart />
@@ -192,3 +193,4 @@ export default function Dashboard() {
     </div>
   )
 }
+
