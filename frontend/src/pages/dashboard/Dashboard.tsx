@@ -1,4 +1,5 @@
-﻿import CustomerExperience from '../../features/customer-experience/CustomerExperience'
+﻿import AICopilot from '../../features/copilot/AICopilot'
+import CustomerExperience from '../../features/customer-experience/CustomerExperience'
 import WorkforceOptimizer from '../../features/workforce/WorkforceOptimizer'
 import BranchIntelligence from '../../features/branches/BranchIntelligence'
 import QueueManagement from '../../features/queue/QueueManagement'
@@ -147,6 +148,9 @@ export default function Dashboard() {
       case 'Customer Experience':
         return <CustomerExperience />
 
+      case 'AI Copilot':
+        return <AICopilot />
+
       case 'Reports & Analytics':
         return (
           <>
@@ -212,6 +216,7 @@ export default function Dashboard() {
     </div>
   )
 }
+
 
 
 
