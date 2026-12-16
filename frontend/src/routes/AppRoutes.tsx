@@ -1,3 +1,4 @@
+﻿import AdminDashboard from '../pages/admin/AdminDashboard'
 
 import { Routes, Route, Link, Navigate } from 'react-router-dom'
 import LandingPage from '../pages/landing/LandingPage'
@@ -48,7 +49,7 @@ export default function AppRoutes() {
         path="/admin"
         element={
           <ProtectedRoute role="admin">
-            <Dashboard />
+            <AdminDashboard />
           </ProtectedRoute>
         }
       />
@@ -66,3 +67,4 @@ export default function AppRoutes() {
     </Routes>
   )
 }
+
