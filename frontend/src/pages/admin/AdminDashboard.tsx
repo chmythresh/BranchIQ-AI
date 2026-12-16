@@ -1,4 +1,5 @@
-﻿import BranchManagement from '../../features/admin/branches/BranchManagement'
+﻿import EmployeeManagement from '../../features/admin/employees/EmployeeManagement'
+import BranchManagement from '../../features/admin/branches/BranchManagement'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -503,6 +504,8 @@ export default function AdminDashboard() {
             ? renderOverview()
             : active === 'Branch Management'
             ? <BranchManagement />
+            : active === 'Employee Management'
+            ? <EmployeeManagement />
             : (
               <section className="bi-card ad-placeholder">
                 <ShieldCheck size={48} />
@@ -530,4 +533,5 @@ export default function AdminDashboard() {
     </div>
   )
 }
+
 
