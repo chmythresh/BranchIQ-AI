@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+﻿import BranchManagement from '../../features/admin/branches/BranchManagement'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 
@@ -17,7 +18,7 @@ import {
 } from 'recharts'
 
 import { useAuth } from '../../context/AuthContext'
-import { branchNetwork } from '../../features/branches/branchEngine'
+import { useAdminStore } from '../../features/admin/store/adminStore'
 import KPICard from '../../components/dashboard/KPICard'
 
 import '../dashboard/Dashboard.css'
@@ -39,6 +40,7 @@ export default function AdminDashboard() {
 
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const branchNetwork = useAdminStore(s => s.branches)
 
   const [active, setActive] = useState('Admin Overview')
   const [collapsed, setCollapsed] = useState(false)
@@ -52,7 +54,7 @@ export default function AdminDashboard() {
     (sum, b) => sum + b.visits, 0
   )
 
-  const critical = branchNetwork.filter(b => b.load >= 90)
+  const critical = branchNetwork.filter(b => b.active && b.load >= 90)
 
   const distribution = [
     {
@@ -499,6 +501,8 @@ export default function AdminDashboard() {
 
           {active === 'Admin Overview'
             ? renderOverview()
+            : active === 'Branch Management'
+            ? <BranchManagement />
             : (
               <section className="bi-card ad-placeholder">
                 <ShieldCheck size={48} />
@@ -526,3 +530,4 @@ export default function AdminDashboard() {
     </div>
   )
 }
+
