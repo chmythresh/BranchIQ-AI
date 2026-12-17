@@ -1,4 +1,5 @@
-﻿import AdminDashboard from '../pages/admin/AdminDashboard'
+﻿import CustomerPortal from '../pages/customer/CustomerPortal'
+import AdminDashboard from '../pages/admin/AdminDashboard'
 
 import { Routes, Route, Link, Navigate } from 'react-router-dom'
 import LandingPage from '../pages/landing/LandingPage'
@@ -58,7 +59,7 @@ export default function AppRoutes() {
         path="/customer"
         element={
           <ProtectedRoute role="customer">
-            <Dashboard />
+            <CustomerPortal />
           </ProtectedRoute>
         }
       />
@@ -67,4 +68,5 @@ export default function AppRoutes() {
     </Routes>
   )
 }
+
 
