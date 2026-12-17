@@ -1,4 +1,5 @@
-﻿import SystemHealth from '../../features/admin/system/SystemHealth'
+﻿import AuditLogs from '../../features/admin/audit/AuditLogs'
+import SystemHealth from '../../features/admin/system/SystemHealth'
 import ModelManagement from '../../features/admin/models/ModelManagement'
 import DatasetManagement from '../../features/admin/datasets/DatasetManagement'
 import UserManagement from '../../features/admin/users/UserManagement'
@@ -518,6 +519,8 @@ export default function AdminDashboard() {
             ? <ModelManagement />
             : active === 'System Health'
             ? <SystemHealth />
+            : active === 'Audit Logs'
+            ? <AuditLogs />
             : (
               <section className="bi-card ad-placeholder">
                 <ShieldCheck size={48} />
@@ -545,6 +548,7 @@ export default function AdminDashboard() {
     </div>
   )
 }
+
 
 
 
