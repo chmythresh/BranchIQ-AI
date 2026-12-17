@@ -1,4 +1,5 @@
-﻿import UserManagement from '../../features/admin/users/UserManagement'
+﻿import DatasetManagement from '../../features/admin/datasets/DatasetManagement'
+import UserManagement from '../../features/admin/users/UserManagement'
 import EmployeeManagement from '../../features/admin/employees/EmployeeManagement'
 import BranchManagement from '../../features/admin/branches/BranchManagement'
 import { useState } from 'react'
@@ -509,6 +510,8 @@ export default function AdminDashboard() {
             ? <EmployeeManagement />
             : active === 'User Management'
             ? <UserManagement />
+            : active === 'Dataset Management'
+            ? <DatasetManagement />
             : (
               <section className="bi-card ad-placeholder">
                 <ShieldCheck size={48} />
@@ -536,6 +539,7 @@ export default function AdminDashboard() {
     </div>
   )
 }
+
 
 
 
