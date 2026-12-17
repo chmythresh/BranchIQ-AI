@@ -1,4 +1,5 @@
-﻿import DatasetManagement from '../../features/admin/datasets/DatasetManagement'
+﻿import ModelManagement from '../../features/admin/models/ModelManagement'
+import DatasetManagement from '../../features/admin/datasets/DatasetManagement'
 import UserManagement from '../../features/admin/users/UserManagement'
 import EmployeeManagement from '../../features/admin/employees/EmployeeManagement'
 import BranchManagement from '../../features/admin/branches/BranchManagement'
@@ -512,6 +513,8 @@ export default function AdminDashboard() {
             ? <UserManagement />
             : active === 'Dataset Management'
             ? <DatasetManagement />
+            : active === 'ML Model Management'
+            ? <ModelManagement />
             : (
               <section className="bi-card ad-placeholder">
                 <ShieldCheck size={48} />
@@ -539,6 +542,7 @@ export default function AdminDashboard() {
     </div>
   )
 }
+
 
 
 
