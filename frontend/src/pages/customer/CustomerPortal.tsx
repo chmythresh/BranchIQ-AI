@@ -1,4 +1,7 @@
-﻿import BankingAssistant from '../../features/customer/assistant/BankingAssistant'
+﻿import DigitalServices from '../../features/customer/digital/DigitalServices'
+import FeedbackSupport from '../../features/customer/support/FeedbackSupport'
+import CustomerProfilePage from '../../features/customer/profile/CustomerProfilePage'
+import BankingAssistant from '../../features/customer/assistant/BankingAssistant'
 import QueueTracking from '../../features/customer/tracking/QueueTracking'
 import AppointmentBooking from '../../features/customer/appointments/AppointmentBooking'
 import TokenBooking from '../../features/customer/tokens/TokenBooking'
@@ -191,7 +194,13 @@ export default function CustomerPortal() {
           transition={{ duration: 0.35 }}
         >
 
-          {active === 'AI Assistant' ? (
+          {active === 'Digital Services' ? (
+            <DigitalServices />
+          ) : active === 'Feedback & Support' ? (
+            <FeedbackSupport />
+          ) : active === 'My Profile' ? (
+            <CustomerProfilePage />
+          ) : active === 'AI Assistant' ? (
             <BankingAssistant onNavigate={openPage} />
           ) : active === 'Track Queue' ? (
             <QueueTracking onNavigate={openPage} />
@@ -391,6 +400,7 @@ export default function CustomerPortal() {
     </div>
   )
 }
+
 
 
 
