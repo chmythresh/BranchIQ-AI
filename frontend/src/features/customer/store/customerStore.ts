@@ -32,7 +32,9 @@ type CustomerState = {
     id: string,
     status: CustomerToken['status']
   ) => void
-  addAppointment: (appointment: CustomerAppointment) => void
+  addAppointment: (appointment: CustomerAppointment) => boolean
+  cancelAppointment: (id: string) => void
+  rescheduleAppointment: (appointment: CustomerAppointment) => boolean
 }
 
 export const useCustomerStore = create<CustomerState>()(
@@ -86,12 +88,61 @@ export const useCustomerStore = create<CustomerState>()(
         })
       })),
 
-      addAppointment: appointment => set(state => ({
-        appointments: [appointment, ...state.appointments]
-      }))
+      addAppointment: appointment => {
+        const duplicate = get().appointments.some(a =>
+          a.id === appointment.id ||
+          (
+            a.status === 'Booked' &&
+            a.date === appointment.date &&
+            a.time === appointment.time
+          )
+        )
+
+        if (duplicate) return false
+
+        set(state => ({
+          appointments: [appointment, ...state.appointments]
+        }))
+
+        return true
+      },
+
+      cancelAppointment: id => set(state => ({
+        appointments: state.appointments.map(a =>
+          a.id === id && a.status === 'Booked'
+            ? { ...a, status: 'Cancelled' }
+            : a
+        )
+      })),
+
+      rescheduleAppointment: appointment => {
+        const existing = get().appointments.find(a =>
+          a.id === appointment.id && a.status === 'Booked'
+        )
+
+        if (!existing) return false
+
+        const duplicate = get().appointments.some(a =>
+          a.id !== appointment.id &&
+          a.status === 'Booked' &&
+          a.date === appointment.date &&
+          a.time === appointment.time
+        )
+
+        if (duplicate) return false
+
+        set(state => ({
+          appointments: state.appointments.map(a =>
+            a.id === appointment.id ? appointment : a
+          )
+        }))
+
+        return true
+      }
     }),
     {
       name: 'branchiq-customer-demo-v1'
     }
   )
 )
+

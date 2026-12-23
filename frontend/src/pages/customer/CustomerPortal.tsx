@@ -1,4 +1,5 @@
-﻿import TokenBooking from '../../features/customer/tokens/TokenBooking'
+﻿import AppointmentBooking from '../../features/customer/appointments/AppointmentBooking'
+import TokenBooking from '../../features/customer/tokens/TokenBooking'
 import BranchFinder from '../../features/customer/branches/BranchFinder'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -188,7 +189,9 @@ export default function CustomerPortal() {
           transition={{ duration: 0.35 }}
         >
 
-          {active === 'Book Token' ? (
+          {active === 'Appointments' ? (
+            <AppointmentBooking />
+          ) : active === 'Book Token' ? (
             <TokenBooking onNavigate={openPage} />
           ) : active === 'Find a Branch' ? (
             <BranchFinder onNavigate={openPage} />
@@ -382,6 +385,7 @@ export default function CustomerPortal() {
     </div>
   )
 }
+
 
 
 
