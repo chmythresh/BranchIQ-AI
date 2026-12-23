@@ -1,4 +1,5 @@
-﻿import AppointmentBooking from '../../features/customer/appointments/AppointmentBooking'
+﻿import QueueTracking from '../../features/customer/tracking/QueueTracking'
+import AppointmentBooking from '../../features/customer/appointments/AppointmentBooking'
 import TokenBooking from '../../features/customer/tokens/TokenBooking'
 import BranchFinder from '../../features/customer/branches/BranchFinder'
 import { useState } from 'react'
@@ -189,7 +190,9 @@ export default function CustomerPortal() {
           transition={{ duration: 0.35 }}
         >
 
-          {active === 'Appointments' ? (
+          {active === 'Track Queue' ? (
+            <QueueTracking onNavigate={openPage} />
+          ) : active === 'Appointments' ? (
             <AppointmentBooking />
           ) : active === 'Book Token' ? (
             <TokenBooking onNavigate={openPage} />
@@ -385,6 +388,7 @@ export default function CustomerPortal() {
     </div>
   )
 }
+
 
 
 
