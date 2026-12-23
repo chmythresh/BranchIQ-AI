@@ -1,0 +1,121 @@
+﻿.fc-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.fc-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.fc-filters > div {
+  flex: 1;
+  min-width: 180px;
+}
+
+.fc-filters label {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.fc-filters select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  background: #080c16;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  outline: none;
+  cursor: pointer;
+}
+
+.fc-filters select:focus {
+  border-color: #2dd4bf;
+}
+
+.fc-heatmap-scroll {
+  overflow-x: auto;
+}
+
+.fc-heatmap {
+  display: grid;
+  grid-template-columns: 55px repeat(8, minmax(55px, 1fr));
+  gap: 8px;
+  min-width: 600px;
+}
+
+.fc-heatmap-row {
+  display: contents;
+}
+
+.fc-hour,
+.fc-heatmap-row > span {
+  color: #94a3b8;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.fc-cell {
+  min-height: 48px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform .2s;
+}
+
+.fc-cell:hover {
+  transform: scale(1.07);
+}
+
+.fc-cell.low,
+.fc-legend .low {
+  background: #164e46;
+  color: #5eead4;
+}
+
+.fc-cell.medium,
+.fc-legend .medium {
+  background: #854d0e;
+  color: #fde68a;
+}
+
+.fc-cell.high,
+.fc-legend .high {
+  background: #881337;
+  color: #fda4af;
+}
+
+.fc-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.fc-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.fc-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.fc-note {
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 15px;
+}

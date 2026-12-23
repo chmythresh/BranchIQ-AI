@@ -1,0 +1,129 @@
+﻿.em-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.em-analytics {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+}
+
+.em-analytics > section {
+  min-width: 0;
+}
+
+.em-description {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 10px 0 20px;
+}
+
+.em-branch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.em-branch-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  background: #080c16;
+  border: 1px solid #263244;
+  border-radius: 10px;
+}
+
+.em-branch-row svg {
+  color: #2dd4bf;
+  flex-shrink: 0;
+}
+
+.em-branch-row strong {
+  font-size: 12px;
+}
+
+.em-branch-row small,
+.em-person small {
+  display: block;
+  color: #64748b;
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+.em-branch-row span {
+  margin-left: auto;
+  color: #2dd4bf;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.em-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+}
+
+.em-avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #164e63, #312e81);
+  color: #99f6e4;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.em-table td {
+  white-space: nowrap;
+}
+
+.em-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 22px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.em-pagination > div {
+  display: flex;
+  gap: 10px;
+}
+
+.em-pagination button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.em-page .bm-form-grid select {
+  width: 100%;
+  min-width: 0;
+  background: #080c16;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 13px;
+}
+
+.em-page .bm-form-grid select:focus {
+  outline: 1px solid #2dd4bf;
+}
+
+@media (max-width: 1100px) {
+  .em-analytics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
