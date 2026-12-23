@@ -1,4 +1,5 @@
-﻿import QueueTracking from '../../features/customer/tracking/QueueTracking'
+﻿import BankingAssistant from '../../features/customer/assistant/BankingAssistant'
+import QueueTracking from '../../features/customer/tracking/QueueTracking'
 import AppointmentBooking from '../../features/customer/appointments/AppointmentBooking'
 import TokenBooking from '../../features/customer/tokens/TokenBooking'
 import BranchFinder from '../../features/customer/branches/BranchFinder'
@@ -190,7 +191,9 @@ export default function CustomerPortal() {
           transition={{ duration: 0.35 }}
         >
 
-          {active === 'Track Queue' ? (
+          {active === 'AI Assistant' ? (
+            <BankingAssistant onNavigate={openPage} />
+          ) : active === 'Track Queue' ? (
             <QueueTracking onNavigate={openPage} />
           ) : active === 'Appointments' ? (
             <AppointmentBooking />
@@ -388,6 +391,7 @@ export default function CustomerPortal() {
     </div>
   )
 }
+
 
 
 
