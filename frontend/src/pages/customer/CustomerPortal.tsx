@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+﻿import BranchFinder from '../../features/customer/branches/BranchFinder'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
@@ -186,7 +187,9 @@ export default function CustomerPortal() {
           transition={{ duration: 0.35 }}
         >
 
-          {active === 'Overview' ? (
+          {active === 'Find a Branch' ? (
+            <BranchFinder onNavigate={openPage} />
+          ) : active === 'Overview' ? (
             <>
               <div className="cp-heading">
                 <div className="cp-eyebrow">
@@ -376,3 +379,5 @@ export default function CustomerPortal() {
     </div>
   )
 }
+
+
