@@ -1,4 +1,5 @@
-﻿import BranchFinder from '../../features/customer/branches/BranchFinder'
+﻿import TokenBooking from '../../features/customer/tokens/TokenBooking'
+import BranchFinder from '../../features/customer/branches/BranchFinder'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -187,7 +188,9 @@ export default function CustomerPortal() {
           transition={{ duration: 0.35 }}
         >
 
-          {active === 'Find a Branch' ? (
+          {active === 'Book Token' ? (
+            <TokenBooking onNavigate={openPage} />
+          ) : active === 'Find a Branch' ? (
             <BranchFinder onNavigate={openPage} />
           ) : active === 'Overview' ? (
             <>
@@ -379,5 +382,6 @@ export default function CustomerPortal() {
     </div>
   )
 }
+
 
 
